@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFD23F">
+<title>Aaryavart</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<!-- Logo (reusable) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="16" fill="#2B2200"/>
+    <path d="M16 50 L31 14 L46 50" fill="none" stroke="#FFD23F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 38 H39" stroke="#F4FF8F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 21 q5 5 0 10" fill="none" stroke="#F4FF8F" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M50 16 q8 10 0 20" fill="none" stroke="#F4FF8F" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- Splash -->
+<div id="splash">
+  <svg class="splash-logo"><use href="#logo"/></svg>
+  <h1>Welcome to Aaryavart</h1>
+  <p>Spoken English, aapki apni bhasha mein</p>
+</div>
+
+<!-- Top bar: brand + page tabs -->
+<header id="top">
+  <div class="brand">
+    <svg class="brand-logo"><use href="#logo"/></svg>
+    <div><b>Aaryavart</b><small>Spoken English Academy</small></div>
+    <div class="coins" id="coins" aria-label="Tokens"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 10h4a1.5 1.5 0 010 3h-4"/></svg><b id="tk">0</b></div>
+  </div>
+  <nav id="nav" aria-label="Pages">
+    <button class="tab on" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+    <button class="tab" data-go="chatpg"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
+    <button class="tab" data-go="read"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8z"/></svg>Read</button>
+    <button class="tab" data-go="callpg"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></svg>Call</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="pg on" id="home">
+    <div class="hero">
+      <h1>Spoken English, step by step</h1>
+      <p>Roz thoda bolo, confidence apne aap aayega.</p>
+      <button class="btn" data-go="callpg">Chandani se baat karo</button>
+      <button class="btn light" id="perm">Mic aur camera allow karo</button>
+    </div>
+    <h2>Spoken English kyun zaroori hai</h2>
+    <div class="cards" id="why">
+      <article class="card"><b>Career ka darwaza</b><p>Interview aur meetings mein saaf English bolne wale aage nikalte hain.</p></article>
+      <article class="card"><b>Confidence</b><p>Padhna aasan hai, bolna practice se aata hai. Yahan roz bolne ka mauka milega.</p></article>
+      <article class="card"><b>Duniya se judo</b><p>English aapko naye log, naye kaam aur naye mauke deti hai.</p></article>
+    </div>
+    <h2>Aapka safar</h2>
+    <div id="path"></div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="pg" id="chatpg">
+    <div class="chat-head"><div><b>Mrs. Chandani</b><small>Jawab par tap karke note banao</small></div><div class="tools"><button class="btn light sm" id="pdf">PDF</button><button class="btn light sm" id="clr">Clear</button></div></div>
+    <div id="msgs"></div>
+    <div class="row"><button class="btn light" id="att" aria-label="Photo bhejo">Photo</button><input id="ph" type="file" accept="image/*" hidden><input id="ci" placeholder="Type a message" autocomplete="off"><button class="btn" id="cs">Send</button></div>
+  </section>
+
+  <!-- READ -->
+  <section class="pg" id="read">
+    <h1>Read along</h1>
+    <p>Pehle suno, phir khud bolo.</p>
+    <div id="readlist"></div>
+  </section>
+
+  <!-- CALL -->
+  <section class="pg" id="callpg">
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div id="status">Loading Chandani...</div>
+      <div id="cap"></div>
+    </div>
+    <div id="dock">
+      <video id="me" autoplay muted playsinline></video>
+      <div class="dock-btns">
+        <button class="btn" id="mic">Mic on</button>
+        <button class="btn light" id="endc">End call</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY -->
+  <section class="pg" id="set">
+    <h1>Settings</h1>
+    <p>Gemini key (chat, quiz, read) aur ElevenLabs key (sirf Call ki awaaz) yahan paste karo. Dono sirf aapke phone mein save hoti hain.</p>
+    <input id="ky" type="password" placeholder="Gemini API key" autocomplete="off">
+    <input id="ek" type="password" placeholder="ElevenLabs API key" autocomplete="off" style="margin-top:8px">
+    <button class="btn" id="sv" style="margin-top:12px">Save</button>
+  </section>
+
+</main>
+
+<!-- Quiz screen -->
+<div id="qz"></div>
+
+<script>
+/* Safety: app.js kisi wajah se na chale tab bhi splash hatega aur error screen par dikhega */
+(function(){
+  setTimeout(function(){var s=document.getElementById('splash');if(s){s.style.opacity=0;setTimeout(function(){s.remove()},600)}},4500);
+  function show(m){var b=document.getElementById('err');if(!b){b=document.createElement('div');b.id='err';b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent=m}
+  addEventListener('error',function(e){show('Error: '+e.message+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))});
+  addEventListener('unhandledrejection',function(e){show('Error: '+((e.reason&&e.reason.message)||e.reason))});
+})();
+</script>
+<script src="extra.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
